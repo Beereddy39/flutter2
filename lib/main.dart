@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -10,106 +11,46 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const StudentGradeBook(),
-    );
-  }
-}
-
-class StudentGradeBook extends StatelessWidget {
-  const StudentGradeBook({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.teal,
-        title: const Text("Student Grade Book"),
-        centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "Welcome! View your Grades below 👇",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      title: 'Student Grade Book',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Student Grade Book',
+            style: TextStyle(fontSize: 20, letterSpacing: 2),
+          ),
+          backgroundColor: const Color.fromARGB(255, 173, 216, 230),
+        ),
+        body: ListView(
+          children: const [
+            MyListItem(
+              subjectName: 'Mathematics',
+              imageUrl: 'assets/images/math.jpg',
+              grade: 'A+',
+              marks: 95,
             ),
-            const SizedBox(height: 10),
-
-            // Search Bar
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey),
-              ),
-              child: const TextField(
-                decoration: InputDecoration(
-                  hintText: "Search subject or semester...",
-                  border: InputBorder.none,
-                  icon: Icon(Icons.search),
-                ),
-              ),
+            MyListItem(
+              subjectName: 'Science',
+              imageUrl: 'assets/images/pythics.jpg',
+              grade: 'A',
+              marks: 90,
             ),
-
-            const SizedBox(height: 20),
-
-            // Banner Image
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
-                height: 160,
-                width: double.infinity,
-                fit: BoxFit.contain,
-              ),
+            MyListItem(
+              subjectName: 'English',
+              imageUrl: 'assets/images/english.jpg',
+              grade: 'B+',
+              marks: 85,
             ),
-
-            const SizedBox(height: 20),
-
-            const Text(
-              "Your Subjects & Grades",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            MyListItem(
+              subjectName: 'Computer Science',
+              imageUrl: 'assets/images/computer.jpg',
+              grade: 'A+',
+              marks: 98,
             ),
-            const SizedBox(height: 10),
-
-            // Subject cards
-            SubjectCard(
-              subject: "Mathematics",
-              image:
-                  "https://cdn-icons-png.flaticon.com/512/2906/2906274.png",
-              grades: const ["A", "B+", "A-"],
-            ),
-            SubjectCard(
-              subject: "Computer Science",
-              image:
-                  "https://cdn-icons-png.flaticon.com/512/2721/2721299.png",
-              grades: const ["A+", "A", "A+"],
-            ),
-            SubjectCard(
-              subject: "Physics",
-              image:
-                  "https://cdn-icons-png.flaticon.com/512/1995/1995574.png",
-              grades: const ["B+", "A", "A-"],
-            ),
-            SubjectCard(
-              subject: "English",
-              image:
-                  "https://cdn-icons-png.flaticon.com/512/3135/3135810.png",
-              grades: const ["A", "A-", "B+"],
-            ),
-
-            const SizedBox(height: 20),
-
-            // Footer
-            Center(
-              child: Text(
-                "© ${DateTime.now().year} Student Grade Book App",
-                style: const TextStyle(color: Colors.grey),
-              ),
+            MyListItem(
+              subjectName: 'History',
+              imageUrl: 'assets/images/history.jpg',
+              grade: 'B',
+              marks: 80,
             ),
           ],
         ),
@@ -118,70 +59,70 @@ class StudentGradeBook extends StatelessWidget {
   }
 }
 
-// Subject card widget
-class SubjectCard extends StatelessWidget {
-  final String subject;
-  final String image;
-  final List<String> grades;
+class MyListItem extends StatelessWidget {
+  final String subjectName, imageUrl, grade;
+  final double marks;
 
-  const SubjectCard({
+  const MyListItem({
     super.key,
-    required this.subject,
-    required this.image,
-    required this.grades,
+    required this.subjectName,
+    required this.imageUrl,
+    required this.grade,
+    required this.marks,
   });
 
   @override
   Widget build(BuildContext context) {
+    final percentFormat = NumberFormat("#0.0", "en_IN");
     return Card(
-      margin: const EdgeInsets.symmetric(vertical: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      elevation: 3,
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Image.network(image, height: 60, width: 60),
-                const SizedBox(width: 12),
-                Text(
-                  subject,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: Colors.grey, width: 0.5),
+      ),
+      elevation: 1,
+      color: Colors.white,
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            color: Colors.grey[200],
+            width: 130,
+            height: 130,
+            child: Image.asset(imageUrl, width: 110, height: 100, fit: BoxFit.cover),
+          ),
+          const SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                subjectName,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: grades.map((g) => GradeBox(g)).toList(),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// Reusable GradeBox widget
-class GradeBox extends StatelessWidget {
-  final String grade;
-  const GradeBox(this.grade, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Colors.teal.shade50,
-        border: Border.all(color: Colors.teal),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        grade,
-        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                "Marks: ${percentFormat.format(marks)}%",
+                style: const TextStyle(fontSize: 16),
+              ),
+              Text(
+                "Grade: $grade",
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 15),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueAccent,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('View Details'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
